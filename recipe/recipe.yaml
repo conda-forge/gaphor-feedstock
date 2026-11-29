@@ -25,28 +25,8 @@ source:
   sha256: b979668f321ca4228e468fa0ea5550af5881ba3675ff5fc36bbaa0720d46c769
 
 build:
-  number: 1
+  number: 2
   noarch: python
-  script:
-    # compile the translation catalogues before packaging them in the wheel
-    - ${{ PYTHON }} -c "from scripts.build_babel import compile_mo_release; compile_mo_release()"
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
-    # install the menuinst launcher and icon
-    - if: linux
-      then:
-        - mkdir -p "$PREFIX/Menu"
-        - cp "$RECIPE_DIR/menu/gaphor.json" "$PREFIX/Menu/gaphor.json"
-        - cp "$SRC_DIR/data/logos/gaphor-256x256.png" "$PREFIX/Menu/gaphor.png"
-    - if: osx
-      then:
-        - mkdir -p "$PREFIX/Menu"
-        - cp "$RECIPE_DIR/menu/gaphor.json" "$PREFIX/Menu/gaphor.json"
-        - cp "$SRC_DIR/_packaging/macos/gaphor.icns" "$PREFIX/Menu/gaphor.icns"
-    - if: win
-      then:
-        - if not exist "%PREFIX%\Menu" mkdir "%PREFIX%\Menu"
-        - copy /Y "%RECIPE_DIR%\menu\gaphor.json" "%PREFIX%\Menu\gaphor.json"
-        - copy /Y "%SRC_DIR%\_packaging\windows\gaphor.ico" "%PREFIX%\Menu\gaphor.ico"
   python:
     entry_points:
       - gaphor = gaphor.main:main
