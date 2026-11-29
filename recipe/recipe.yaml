@@ -21,20 +21,19 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/g/gaphor/gaphor-${{ version }}.tar.gz
-  sha256: 9f5630cbb47f8ee863f49c13912dffcf0bb04822114f81d433c1efd405f8be4c
+  url: https://github.com/gaphor/gaphor/archive/refs/tags/${{ version }}.tar.gz
+  sha256: b979668f321ca4228e468fa0ea5550af5881ba3675ff5fc36bbaa0720d46c769
 
 build:
-  number: 0
+  number: 2
   noarch: python
-  script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
   python:
     entry_points:
       - gaphor = gaphor.main:main
 
 requirements:
   host:
+    - babel >=2.10.3
     - pip
     - poetry-core >=2.0.0,<3.0.0
     - python ${{ python_min }}.*
@@ -61,6 +60,16 @@ requirements:
     - libadwaita
 
 tests:
+  - package_contents:
+      files:
+        - Menu/gaphor.json
+        - if: linux
+          then: Menu/gaphor.png
+        - if: osx
+          then: Menu/gaphor.icns
+        - if: win
+          then: Menu/gaphor.ico
+        - site-packages/gaphor/locale/de/LC_MESSAGES/gaphor.mo
   - python:
       imports: gaphor
       pip_check: true
